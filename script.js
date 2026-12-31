@@ -27,7 +27,7 @@ async function getWeather() {
             return;
         }
         var place = data.results[0];
-        var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude + "&longitude=" + place.longitude + "&current=temperature_2m, wind_speed_10m, relative_humidity_2m, weather_code";
+        var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude + "&longitude=" + place.longitude + "&current=temperature_2m,wind_speed_10m,relative_humidity_2m,weather_code";
         var weatherRes = await fetch(weatherUrl);
         var weatherData = await weatherRes.json();
         /*message.textContent = place.name + ": "+ weatherData.current.temperature_2m + " °C";*/
