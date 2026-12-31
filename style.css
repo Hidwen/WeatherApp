@@ -1,0 +1,21 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: lightblue;
+    text-align: center;
+}
+input, button {
+    padding: 8px;
+}
+button {
+    background: steelblue;
+    color: white;
+    border: none;
+    cursor: pointer; 
+}
+#temp {
+    font-size: 40px;
+}
+#result {
+    display: none;
+    
+}
