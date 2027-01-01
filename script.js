@@ -2,14 +2,18 @@ var input = document.getElementById("cityInput");
 var button = document.getElementById("searchBtn");
 var message = document.getElementById("message");
 var locationBtn = document.getElementById("locationBtn");
+var selectBtn = document.getElementById("selectBtn");
+var chosen = null;
+
 
 var map = L.map("map").setView([20, 0], 2);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: "&copy; OpenStreetMap contributors"
 }).addTo(map);
+var marker;
 
 button.addEventListener("click", getWeather);
-var result = document.getElementById("result");
+var result = document.getElementById("result");  
 input.addEventListener("keydown", function(e){
     if (e.key === "Enter") getWeather();
 })
@@ -21,31 +25,43 @@ locationBtn.addEventListener("click", function(){
         var lon = position.coords.longitude;
         moveMarker(lat,lon);
         showWeather(lat,lon), "Your Location";
-    }, function(){
-        message.textContent = "Could not get your location.";
+    }, function(error){
+        console.log(error);
 
-    })
-});
+        message.textContent = "Could not get your location." + error.message;
+        }, {timeout: 10000});
+
+    });
 
 map.on("click", function(e){
-    var point = e.latlng.wrap();
-    moveMarker(point.lat,point.lng);
-    showWeather(point.lat,point.lng, point.lat.toFixed(2) + "," + point.lng.toFixed(2));
+    chosen = e.latlng.wrap();
+    if (marker) map.removeLayer(marker);
+    marker = L.circleMarker(chosen, {radius: 8, color: "red"}).addTo(map);
+});
+
+selectBtn.addEventListener("click", function(e){
+    if (!marker){
+        message.textContent = "Please select a place on the map first.";
+        message.scrollIntoView();
+        return;
+    }
+    showWeather(chosen.lat, chosen.lng, chosen.lat.toFixed(2) + "," + chosen.lng.toFixed(2));
 });
 
 function moveMarker(lat,lon){
     if (marker) map.removeLayer(marker);
-    marker = L.marker([lat,lon]).addTo(map);
+    marker = L.circleMarker([lat,lon], {radius: 8, color: "red"}).addTo(map);
     map.setView([lat, lon], 8)
+    chosen = null;
 }
 
 async function getWeather() {
     var city = input.value.trim();
 
-    if (city === ""){
+    if (city === ""){  
         message.textContent = "Please enter a city name.";
         return;
-    }
+    } 
     result.style.display = "none";
     message.textContent = "Loading....";
     try {
@@ -80,7 +96,7 @@ async function showWeather(lat, lon, name){
     message.textContent = "Loading....";
     try{
         var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,wind_speed_10m,relative_humidity_2m,weather_code";
-        var res = await ftch(weatherUrl);
+        var res = await fetch(weatherUrl);
         var data = await res.json();
         var now = data.current;
 
@@ -91,6 +107,7 @@ async function showWeather(lat, lon, name){
         document.getElementById("humidity").textContent = "humidity: " + now.relative_humidity + "%";
         message.textContent = "";
         result.style.display = "block";
+        result.scrollIntoView();
     } catch (error) {
         console.log(error);
         message.textContent = "Something went wrong.";
@@ -107,3 +124,4 @@ function getSky(code) {
     if (code <= 86) return "Snow Showers";
     return "Thunderstorm";
 }
+
