@@ -1,12 +1,43 @@
 var input = document.getElementById("cityInput");
 var button = document.getElementById("searchBtn");
 var message = document.getElementById("message");
+var locationBtn = document.getElementById("locationBtn");
+
+var map = L.map("map").setView([20, 0], 2);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors"
+}).addTo(map);
 
 button.addEventListener("click", getWeather);
 var result = document.getElementById("result");
 input.addEventListener("keydown", function(e){
     if (e.key === "Enter") getWeather();
 })
+
+locationBtn.addEventListener("click", function(){
+    message.textContent = "Getting your Location..";
+    navigator.geolocation.getCurrentPosition(function(position){
+        var lat = position.coords.latitude;
+        var lon = position.coords.longitude;
+        moveMarker(lat,lon);
+        showWeather(lat,lon), "Your Location";
+    }, function(){
+        message.textContent = "Could not get your location.";
+
+    })
+});
+
+map.on("click", function(e){
+    var point = e.latlng.wrap();
+    moveMarker(point.lat,point.lng);
+    showWeather(point.lat,point.lng, point.lat.toFixed(2) + "," + point.lng.toFixed(2));
+});
+
+function moveMarker(lat,lon){
+    if (marker) map.removeLayer(marker);
+    marker = L.marker([lat,lon]).addTo(map);
+    map.setView([lat, lon], 8)
+}
 
 async function getWeather() {
     var city = input.value.trim();
@@ -30,7 +61,6 @@ async function getWeather() {
         var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + place.latitude + "&longitude=" + place.longitude + "&current=temperature_2m,wind_speed_10m,relative_humidity_2m,weather_code";
         var weatherRes = await fetch(weatherUrl);
         var weatherData = await weatherRes.json();
-        /*message.textContent = place.name + ": "+ weatherData.current.temperature_2m + " °C";*/
         var now = weatherData.current;
         document.getElementById("placeName").textContent = place.name;
         document.getElementById("temp").textContent = now.temperature_2m + " °C";
@@ -44,6 +74,29 @@ async function getWeather() {
         message.textContent = "Something went wrong.";
     }
 }
+
+async function showWeather(lat, lon, name){
+    result.style.display = "none";
+    message.textContent = "Loading....";
+    try{
+        var weatherUrl = "https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon + "&current=temperature_2m,wind_speed_10m,relative_humidity_2m,weather_code";
+        var res = await ftch(weatherUrl);
+        var data = await res.json();
+        var now = data.current;
+
+        document.getElementById("placeName").textContent = name;
+        document.getElementById("temp").textContent = now.temperature_2m + " °C";
+        document.getElementById("sky").textContent = getSky(now.weather_code);
+        document.getElementById("wind").textContent = "wind: " + now.wind_speed_10m + "km/h";
+        document.getElementById("humidity").textContent = "humidity: " + now.relative_humidity + "%";
+        message.textContent = "";
+        result.style.display = "block";
+    } catch (error) {
+        console.log(error);
+        message.textContent = "Something went wrong.";
+    }
+}
+
 function getSky(code) {
     if (code === 0) return "Clear sky";
     if (code <= 3) return "Cloudy";

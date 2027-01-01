@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <title>Weather App</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
     <h1>Weather App</h1>
@@ -11,6 +12,7 @@
 
     <input type="text" id="cityInput" placeholder="Enter City Name">
     <button id="searchBtn">Search</button>
+    <button id="locationBtn">Use Your Location</button>
 
     <p id="message"></p>
     <div id="result">
@@ -20,6 +22,9 @@
         <p id="humidity"></p>
         <p id="wind"></p>
     </div>
+    <p>Or click anywhere on the map</p>
+    <div id="map"></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

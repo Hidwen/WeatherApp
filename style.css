@@ -19,3 +19,8 @@ button {
     display: none;
     
 }
+#map {
+    height: 350px;
+    max-width: 500px;
+    margin:20px auto;
+}
