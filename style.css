@@ -1,26 +1,87 @@
+* { box-sizing: border-box; }
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: lightblue;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: white;
     text-align: center;
+    color: #1f2d3d;
+    padding: 20px;
+    margin: 0;
 }
+
+.card{
+    max-width: 480px;
+    margin: auto;
+    background: white;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+h1 {margin:0;}
+.subtitle { color: Grey;}
+
+
+.search { 
+    display:flex;
+    gap: 10px;
+}
+.search input{
+    flex: 1;
+    min-width: 0;
+}
+
 input, button {
-    padding: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 16px;
 }
+
+input {
+    border: 1px solid #c5d0dc
+}
+
 button {
-    background: steelblue;
+    background: blue;
     color: white;
-    border: none;
+    border: 1px solid blue;
     cursor: pointer; 
 }
-#temp {
-    font-size: 40px;
+
+button:hover {
+    background: #1d4ed8;
 }
+#locationBtn, #selectBtn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.outline {
+    background: white;
+    color: blue;
+}
+.outline:hover {
+    color: white;
+}
+
 #result {
     display: none;
-    
+    background: white;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+#temp {
+    font-size: 48px;
+    font-weight: bold;
+    margin: 0;
+
+}
+.details {
+    display: flex;
+    justify-content: space-around;
 }
 #map {
-    height: 350px;
-    max-width: 500px;
-    margin:20px auto;
+    height: 300px;
+    border-radius: 10px;
 }

@@ -1,31 +1,38 @@
 <!DOCTYPE html>
 <html>
-<head>
-    <meta charset="UTF-8">
-    <title>Weather App</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-</head>
-<body>
-    <h1>Weather App</h1>
-    <p>Enter a city name: </p>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, inital-scale=1.0">
+        <title>Weather App</title>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="card">
+            <h1>Weather App</h1>
+            <p class="subtitle">Check the weather anywhere</p>
 
-    <input type="text" id="cityInput" placeholder="Enter City Name">
-    <button id="searchBtn">Search</button>
-    <button id="locationBtn">Use Your Location</button>
+            <div class="search">
+                <input type="text" id="cityInput" placeholder="Enter any city name.">
+                <button id="searchBtn">Search</button>
+            </div>
+            <button id="locationBtn" class="outline">Use your Location</button>
+            <p id="message"></p>
+            <div id="result">
+                <h2 id="placeName"></h2>
+                <p id="temp"></p>
+                <p id="sky"></p>
+                <div class="details">
+                    <p id="humidity"></p>
+                    <p id="wind"></p>
+                </div>
+            </div>
 
-    <p id="message"></p>
-    <div id="result">
-        <h2 id="placeName"></h2>
-        <p id="temp"></p>
-        <p id="sky"></p>
-        <p id="humidity"></p>
-        <p id="wind"></p>
-    </div>
-    <p>Or click anywhere on the map</p>
-    <div id="map"></div>
-    <button id="selectBtn">Select This Place</button>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="script.js"></script>
-</body>
+            <p class="subtitle">Or click on the map, then press Select</p>
+            <div id="map"></div>
+            <button id="selectBtn">Select This Place</button>
+        </div>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <script src="script.js"></script>
+    </body>
 </html>
