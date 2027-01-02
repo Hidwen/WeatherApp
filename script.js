@@ -4,6 +4,11 @@ var message = document.getElementById("message");
 var locationBtn = document.getElementById("locationBtn");
 var selectBtn = document.getElementById("selectBtn");
 var chosen = null;
+var forecastBtn = document.getElementById("forecastBtn");
+var forecast = document.getElementById("forecast")
+var lastLat;
+var lastLon;
+
 
 
 var map = L.map("map").setView([20, 0], 2);
@@ -92,6 +97,9 @@ async function getWeather() {
 }
 
 async function showWeather(lat, lon, name){
+    lastLat = lat;
+    lastLon = lon;
+    forecast.innerHTML ="";
     result.style.display = "none";
     message.textContent = "Loading....";
     try{
@@ -125,3 +133,40 @@ function getSky(code) {
     return "Thunderstorm";
 }
 
+forecastBtn.addEventListener("click", async function()  {
+    forecast.textContent = "Loading..."
+    try{
+            var url = "https://api.open-meteo.com/v1/forecast?latitude=" + lastLat +
+      "&longitude=" + lastLon + "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&forecast_days=8&timezone=auto";
+        var res = await fetch(url);
+        var data = await res.json();
+        var daily = data.daily;
+        forecast.innerHTML = "";
+
+        for (var i =1; i < daily.time.length ; i++) {
+            var date = new Date(daily.time[i] + "T00:00");
+            var dayName = date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric"});
+            var code = daily.weather_code[i];
+
+            forecast.innerHTML += '<div class="day">' + "<span>" + dayName + "</span>" +
+            '<span class="icon">' + getIcon(code) + "</span>" + "<span>" + getSky(code) +
+            "<br>" + daily.precipitation_probability_max[i] + "%</span>" + "<span><b>" + Math.round(daily.temperature_2m_max[i]) + "°</b> /" +
+            Math.round(daily.temperature_2m_min[i]) + "°</span>" + "</div>";
+        }
+    } catch(error) {
+            console.log(error);
+            forecast.textContent = "Could not load the predicton";
+            }
+});
+
+function getIcon(code) {
+    if (code === 0) return "Clear sky";
+    if (code <= 3) return "Cloudy";
+    if (code <= 48) return "Foggy";
+    if (code <= 67) return "Rainy";
+    if (code <= 77) return "Snowy";
+    if (code <= 82) return "Rain Showers";
+    if (code <= 86) return "Snow Showers";
+    return "Thunderstorm";
+}
