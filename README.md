@@ -18,14 +18,19 @@ predicted Weather of any area or place.</p>
 <br>
 <h2>How to Use:</h2>
 <ul>
-  <h3>Method I: (Not Recommended)
+  <h3>Method I: (Not Recommended)</h3>
+  <br>
   <li>Download the Files from this Repo.</li>
   <li>Open the index.html file.</li>
   <li>Select any location or Enter your own to check.</li>
   <li><h4>Note: If the map didn't appear or seems like a bug. Follow the Method II.</h4></li>
   <h3>Method II: (Recommended)</h3>
+  <br>
   <li>Open the downloaded file or folder in VS code or any Code Editor.</li>
   <li>Download the Live Server extension.</li>
   <li>Run index.html using Live Server.</li>
   <li>Check the weather app and Test it.</li>
+  <br>
+  <h3>Method III: (Best Method)</h3>
+  <li>Visit <a href="https://hidwen.github.io/WeatherApp/">WeatherApp</a> to directly Use it without download.</li>
 </ul>
